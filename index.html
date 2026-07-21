@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arriboyina Sreeram | Full Stack & AI Developer</title>
+
+  <!-- Font Awesome Icons & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0d0714;
+      --violet-primary: #a855f7;
+      --violet-light: #c084fc;
+      --violet-dark: #7e22ce;
+      --violet-glow: rgba(168, 85, 247, 0.35);
+      
+      /* Glassmorphism White Theme Overlays */
+      --glass-bg: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --glass-hover-bg: rgba(255, 255, 255, 0.12);
+      --glass-hover-border: rgba(192, 132, 252, 0.6);
+      
+      --text: #ffffff;
+      --text-muted: #d8b4fe;
+      --text-subtle: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Vibrant Ambient Violet Orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(130px);
+      z-index: -1;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .orb-1 {
+      width: 450px;
+      height: 450px;
+      background: #8b5cf6;
+      top: -100px;
+      left: -100px;
+    }
+
+    .orb-2 {
+      width: 500px;
+      height: 500px;
+      background: #d946ef;
+      bottom: 5%;
+      right: -150px;
+    }
+
+    .orb-3 {
+      width: 380px;
+      height: 380px;
+      background: #6366f1;
+      top: 40%;
+      left: 25%;
+    }
+
+    /* Glassmorphism White Card Core Style */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.4);
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .glass-card:hover {
+      background: var(--glass-hover-bg);
+      border-color: var(--glass-hover-border);
+      transform: translateY(-6px);
+      box-shadow: 0 15px 45px rgba(168, 85, 247, 0.2);
+    }
+
+    /* Navigation Bar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(13, 7, 20, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--glass-border);
+      z-index: 1000;
+      padding: 1.2rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #ffffff;
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    nav .logo span {
+      color: var(--violet-light);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--violet-light);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8.5rem 2rem 4rem;
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    .hero-container {
+      display: flex;
+      align-items: center;
+      gap: 3.5rem;
+      flex-wrap: wrap;
+    }
+
+    .profile-img-container {
+      flex: 1;
+      min-width: 260px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .profile-img {
+      width: 270px;
+      height: 270px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 0 40px var(--violet-glow);
+    }
+
+    .hero-content {
+      flex: 2;
+      min-width: 300px;
+    }
+
+    .hero-content h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+      color: #ffffff;
+    }
+
+    .hero-content .subtitle {
+      font-size: 1.2rem;
+      color: var(--violet-light);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero-content p {
+      color: #cbd5e1;
+      margin-bottom: 1.8rem;
+      font-size: 1.05rem;
+    }
+
+    /* Social Buttons */
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.65rem 1.3rem;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 12px;
+    }
+
+    .social-btn i {
+      font-size: 1.1rem;
+      color: var(--violet-light);
+    }
+
+    .social-btn:hover {
+      background: #ffffff;
+      color: var(--bg);
+      border-color: #ffffff;
+    }
+
+    .social-btn:hover i {
+      color: var(--violet-dark);
+    }
+
+    /* Action Buttons */
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.7rem;
+      background: linear-gradient(135deg, var(--violet-primary), var(--violet-dark));
+      color: #ffffff;
+      font-weight: 700;
+      border-radius: 12px;
+      text-decoration: none;
+      box-shadow: 0 4px 20px var(--violet-glow);
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(168, 85, 247, 0.5);
+    }
+
+    .btn-secondary {
+      background: var(--glass-bg);
+      color: #ffffff;
+      border: 1px solid var(--glass-border);
+      box-shadow: none;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--violet-light);
+      color: #ffffff;
+    }
+
+    /* Layout Sections */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 2.1rem;
+      font-weight: 800;
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: #ffffff;
+    }
+
+    .section-title i {
+      color: var(--violet-light);
+    }
+
+    /* Grid Layout */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.6rem;
+    }
+
+    .card {
+      padding: 2.2rem;
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.5rem;
+      color: #ffffff;
+    }
+
+    .card .meta {
+      color: var(--violet-light);
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 0.9rem;
+    }
+
+    .card p, .card ul {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    .card ul {
+      list-style-type: disc;
+      padding-left: 1.2rem;
+    }
+
+    .card ul li {
+      margin-bottom: 0.4rem;
+    }
+
+    /* Live Project Action Links */
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.3rem;
+      padding: 0.6rem 1.1rem;
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .project-link:hover {
+      background: #ffffff;
+      color: var(--bg);
+      border-color: #ffffff;
+    }
+
+    /* Skill Badge Tags */
+    .skill-category {
+      margin-bottom: 1.5rem;
+    }
+
+    .skill-category:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-category h4 {
+      margin-bottom: 0.8rem;
+      color: #ffffff;
+      font-size: 1rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      background: rgba(168, 85, 247, 0.15);
+      color: var(--violet-light);
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid rgba(168, 85, 247, 0.3);
+    }
+
+    /* List Items */
+    .list-items {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .list-item {
+      padding: 1.3rem 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .list-item i {
+      color: var(--violet-light);
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .quote-box {
+      margin-top: 3rem;
+      padding: 2rem;
+      border-left: 4px solid var(--violet-light);
+      font-style: italic;
+      color: #cbd5e1;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 3.5rem 2rem;
+      border-top: 1px solid var(--glass-border);
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      margin-top: 4rem;
+    }
+
+    footer a {
+      color: var(--violet-light);
+      text-decoration: none;
+    }
+
+    /* Responsive Rules */
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+      }
+      .hero-container {
+        flex-direction: column;
+        text-align: center;
+      }
+      .social-links, .cta-buttons {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Violet Glow Background Effects -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <a href="#about" class="logo">Sreeram<span>.dev</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero / Intro Header -->
+  <header class="hero" id="about">
+    <div class="hero-container">
+      <div class="profile-img-container">
+        <!-- RETAIN OR UPDATE YOUR PHOTO FILENAME HERE -->
+        <img src="profile.jpg" alt="Arriboyina Sreeram" class="profile-img" id="myPhoto" />
+      </div>
+      <div class="hero-content">
+        <h1>Arriboyina Sreeram</h1>
+        <div class="subtitle">Full Stack Developer | Python Developer | AI & Web Developer</div>
+        <p>
+          Passionate Computer Science Engineering student with practical experience building modern web platforms, 
+          AI-driven solutions, and interactive tools. Focused on clean architecture, scalable code, and intuitive user experiences.
+        </p>
+
+        <!-- Social Buttons -->
+        <div class="social-links">
+          <a href="https://www.linkedin.com/in/sree-ram-9ab213375" target="_blank" class="glass-card social-btn">
+            <i class="fab fa-linkedin-in"></i> LinkedIn
+          </a>
+          <a href="https://github.com/vu241fa04784-coder" target="_blank" class="glass-card social-btn">
+            <i class="fab fa-github"></i> GitHub
+          </a>
+          <a href="mailto:Sreeramarriboyina@gmail.com" class="glass-card social-btn">
+            <i class="fas fa-envelope"></i> Email
+          </a>
+          <a href="tel:+919392426069" class="glass-card social-btn">
+            <i class="fas fa-phone"></i> Call
+          </a>
+        </div>
+
+        <div class="cta-buttons">
+          <a href="#projects" class="btn"><i class="fas fa-folder-open"></i> Explore Projects</a>
+          <a href="#contact" class="btn btn-secondary"><i class="fas fa-paper-plane"></i> Contact Me</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Technical Skills Section -->
+  <section id="skills">
+    <h2 class="section-title"><i class="fas fa-code"></i> Technical Skills</h2>
+    <div class="grid">
+      <div class="glass-card card">
+        <div class="skill-category">
+          <h4>Programming Languages</h4>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">C</span>
+            <span class="tag">SQL</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h4>Frontend Engineering</h4>
+          <div class="tags">
+            <span class="tag">React.js</span>
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card card">
+        <div class="skill-category">
+          <h4>Backend & Databases</h4>
+          <div class="tags">
+            <span class="tag">Node.js</span>
+            <span class="tag">Express.js</span>
+            <span class="tag">REST APIs</span>
+            <span class="tag">MongoDB</span>
+            <span class="tag">MySQL</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h4>Tools & Cloud Services</h4>
+          <div class="tags">
+            <span class="tag">Git & GitHub</span>
+            <span class="tag">VS Code</span>
+            <span class="tag">Vercel</span>
+            <span class="tag">Render</span>
+            <span class="tag">Cloudinary</span>
+            <span class="tag">Firebase</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card card">
+        <div class="skill-category">
+          <h4>Soft Skills</h4>
+          <div class="tags">
+            <span class="tag">Problem Solving</span>
+            <span class="tag">Collaboration</span>
+            <span class="tag">Communication</span>
+            <span class="tag">Leadership</span>
+            <span class="tag">Time Management</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h4>Languages</h4>
+          <div class="tags">
+            <span class="tag">English</span>
+            <span class="tag">Telugu</span>
+            <span class="tag">Hindi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects Section with Live Links -->
+  <section id="projects">
+    <h2 class="section-title"><i class="fas fa-layer-group"></i> Featured Projects</h2>
+    <div class="grid">
+      
+      <!-- Arriboyina's Smart Galaxy -->
+      <div class="glass-card card">
+        <h3>🤖 Arriboyina's Smart Galaxy</h3>
+        <div class="meta">Full Stack AI News Analysis Platform</div>
+        <p>
+          AI-powered news analysis system with dynamic news categorization, sentiment insights, and multilingual support for seamless content accessibility.
+        </p>
+        <a href="https://arriboyina-s-smart-galaxy.onrender.com/?fbclid=PAb21jcATDDihleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAafETKGEufZHxCr-KrLFNIK7GIS_KwHdDFqGvhG6aCRRpEk8MfsNn34IJ_AWAg_aem_Cr_oO8aJmvhZcYPEdSgihg" target="_blank" class="project-link">
+          <i class="fas fa-external-link-alt"></i> Launch Smart Galaxy
+        </a>
+      </div>
+
+      <!-- Math Learner -->
+      <div class="glass-card card">
+        <h3>🧮 Math Learner Platform</h3>
+        <div class="meta">React, JavaScript, CSS3</div>
+        <p>
+          Interactive primary mathematics education tool featuring structured quizzes, games, and progress tracking. <strong>Officially launched by the District Educational Officer (DEO).</strong>
+        </p>
+        <a href="https://arriboyina-s-smart-galaxy.onrender.com/?fbclid=PAb21jcATDDihleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAafETKGEufZHxCr-KrLFNIK7GIS_KwHdDFqGvhG6aCRRpEk8MfsNn34IJ_AWAg_aem_Cr_oO8aJmvhZcYPEdSgihg" target="_blank" class="project-link">
+          <i class="fas fa-external-link-alt"></i> Open Math Learner
+        </a>
+      </div>
+
+      <!-- Smart Centralized Reporting System -->
+      <div class="glass-card card">
+        <h3>🏛️ Smart Centralized Reporting System</h3>
+        <div class="meta">Web Application & Infrastructure</div>
+        <p>
+          Civic infrastructure management application enabling citizens to file real-time infrastructure and administrative reports directly to authorities.
+        </p>
+        <a href="https://vu241fa04784-coder.github.io/Smart-Centralized-Reporting-Systyem/?utm_source=chatgpt.com" target="_blank" class="project-link">
+          <i class="fas fa-external-link-alt"></i> Open Reporting System
+        </a>
+      </div>
+
+      <!-- Arrivox Social Media App -->
+      <div class="glass-card card">
+        <h3>🌐 Arrivox Social Media App</h3>
+        <div class="meta">React, Node.js, Express.js, MongoDB</div>
+        <p>
+          Full-stack social media application supporting secure user authentication, post creation, likes, comments, and profile editing.
+        </p>
+        <a href="https://arrivox-app-1.onrender.com/" target="_blank" class="project-link">
+          <i class="fas fa-external-link-alt"></i> Visit Arrivox App
+        </a>
+      </div>
+
+      <!-- E-Commerce Website -->
+      <div class="glass-card card">
+        <h3>🛒 E-Commerce Website</h3>
+        <div class="meta">HTML, CSS, JavaScript, Node.js</div>
+        <p>
+          Responsive online shopping store equipped with product management, shopping cart operations, user authentication, and payment architecture.
+        </p>
+        <a href="https://arriboyinas-ecommerce-store.onrender.com" target="_blank" class="project-link">
+          <i class="fas fa-external-link-alt"></i> Visit E-Commerce Store
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Experience & Education Section -->
+  <section id="experience">
+    <h2 class="section-title"><i class="fas fa-briefcase"></i> Experience & Education</h2>
+    <div class="grid">
+      <div class="glass-card card">
+        <h3>Full Stack Development Intern</h3>
+        <div class="meta">CodeAlpha</div>
+        <ul>
+          <li>Built scalable web projects using modern full-stack technologies.</li>
+          <li>Handled frontend optimization, API development, debugging, and cloud deployments.</li>
+        </ul>
+      </div>
+
+      <div class="glass-card card">
+        <h3>Prompt Engineering Intern</h3>
+        <div class="meta">AI Workflows</div>
+        <ul>
+          <li>Designed structured AI prompts to automate developer workflows and improve model output accuracy.</li>
+          <li>Integrated AI capabilities into task automation tools.</li>
+        </ul>
+      </div>
+
+      <div class="glass-card card">
+        <h3>B.Tech – Computer Science & Engineering</h3>
+        <div class="meta">Vignan's Foundation for Science, Technology & Research (2024 – Present)</div>
+        <p><strong>Coursework:</strong> Data Structures, Database Systems (DBMS), Operating Systems, Web Technologies, Python.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Achievements Section -->
+  <section>
+    <h2 class="section-title"><i class="fas fa-award"></i> Achievements & Certifications</h2>
+    <div class="list-items">
+      <div class="glass-card list-item">
+        <i class="fas fa-star"></i>
+        <div>
+          <strong>Math Learner Launch:</strong> Developed an educational platform officially launched by the District Educational Officer (DEO).
+        </div>
+      </div>
+
+      <div class="glass-card list-item">
+        <i class="fas fa-certificate"></i>
+        <div>
+          <strong>Technical Certifications:</strong> Full Stack Development Certificate (CodeAlpha), Prompt Engineering, and Python Certificates.
+        </div>
+      </div>
+
+      <div class="glass-card list-item">
+        <i class="fas fa-graduation-cap"></i>
+        <div>
+          <strong>Academic Credentials:</strong> NPTEL Certification, Cambridge English Certification, NSS, and Dakshina Bharat Hindi Prachar Sabha Credentials.
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-card quote-box">
+      "Building technology that educates, solves real-world problems, and creates meaningful impact."
+    </div>
+  </section>
+
+  <!-- Footer / Contact Section -->
+  <footer id="contact">
+    <p style="font-weight: 700; font-size: 1.15rem; color: #ffffff; margin-bottom: 0.5rem;">
+      Let's Connect & Build Together
+    </p>
+    <p>
+      Email: <a href="mailto:Sreeramarriboyina@gmail.com">Sreeramarriboyina@gmail.com</a> | 
+      Phone: <a href="tel:+919392426069">+91 9392426069</a>
+    </p>
+    <p style="margin-top: 1.5rem; font-size: 0.85rem; color: #94a3b8;">
+      © Arriboyina Sreeram. All rights reserved.
+    </p>
+  </footer>
+
+</body>
+</html>
